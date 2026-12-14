@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The moduli are integers $2\\le u_1<u_2<\\cdots$. They are pairwise coprime, so $\\gcd(u_i,u_j)=1$ for $i\\ne j$, and $\\sum_{i=1}^{\\infty}1/u_i<\\infty$.",
+      "id": "moduli",
+      "lean_fragment": "(∀ i : ℕ, 2 ≤ u i) ∧ StrictMono u ∧\n    (∀ i j : ℕ, i ≠ j → Nat.Coprime (u i) (u j)) ∧\n    Summable (fun i : ℕ => (1 : ℝ) / (u i : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a_1<a_2<\\cdots$ enumerate the positive integers divisible by none of the $u_i$.",
+      "id": "sifted-enumeration",
+      "lean_fragment": "let a : ℕ → ℕ := fun k =>\n    Nat.nth (fun m : ℕ => ∀ i : ℕ, ¬ (u i ∣ m)) k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $P_0=1$ and $P_t=\\prod_{i=1}^{t}u_i$. For every integer $x\\ge 1$, define $t_x$ by\n\\[\nP_{t_x}\\le x<P_{t_x+1}.\n\\]",
+      "id": "prefix-threshold",
+      "lean_fragment": "let t : ℕ → ℕ := fun x =>\n    sSup {j : ℕ | Finset.prod (Finset.range j) u ≤ x}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $D(u)=\\prod_{i=1}^{\\infty}(1-1/u_i)$, which is positive under the assumptions below.",
+      "id": "positive-density-product",
+      "lean_fragment": "let density : ℝ := tprod (fun i : ℕ => 1 - (1 : ℝ) / (u i : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Call $u$ good if for every $\\varepsilon>0$ there is an $X$ such that every integer $x\\ge X$ satisfies\n\\[\n\\max_{a_k<x}(a_{k+1}-a_k)<(1+\\varepsilon)t_xD(u)^{-1}.\n\\]\nThe restriction $a_k<x$ applies to the left endpoint of the gap.",
+      "id": "eventual-gap-bound",
+      "lean_fragment": "(∀ ε : ℝ, 0 < ε →\n      Filter.Eventually (fun x : ℕ =>\n        ∀ k : ℕ, a k < x →\n          (a (k + 1) : ℝ) - (a k : ℝ) <\n            (1 + ε) * (t x : ℝ) * density⁻¹) Filter.atTop)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a good sequence $u$ such that $u_n^{1/n}\\to 1$ as $n\\to\\infty$, equivalently $\\log u_n=o(n)$?",
+      "id": "subexponential-existence",
+      "lean_fragment": "∃ u : ℕ → ℕ, Good u ∧\n  Asymptotics.IsLittleO Filter.atTop\n    (fun n : ℕ => Real.log (u n : ℝ)) (fun n : ℕ => (n : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d5fac65dc52fdacd5ca93818023f6847904fd987",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target expresses the existence of a subexponentially growing good sequence with the left-endpoint gap bound, so both later proofs can be compared against the original question.",
+      "credit": "Paul Erdős posed the subexponential question in 1981. Peter Li gave a probabilistic proof in April 2026. hhmm-umr gave an independent elementary proof and formalized it in Lean, as recorded by Palomar.",
+      "motivation": "Erdős asked how slowly the moduli of a good sequence can grow while keeping the largest gap near the scale given by the prefix product and sieve density.",
+      "statement": "Let $a_1<a_2<\\cdots$ enumerate the positive integers divisible by none of the $u_i$. Write $P_0=1$ and $P_t=\\prod_{i=1}^{t}u_i$. For every integer $x\\ge 1$, define $t_x$ by\n\\[\nP_{t_x}\\le x<P_{t_x+1}.\n\\]\nPut $D(u)=\\prod_{i=1}^{\\infty}(1-1/u_i)$, which is positive under the assumptions below. Call $u$ good if for every $\\varepsilon>0$ there is an $X$ such that every integer $x\\ge X$ satisfies\n\\[\n\\max_{a_k<x}(a_{k+1}-a_k)<(1+\\varepsilon)t_xD(u)^{-1}.\n\\]\nThe restriction $a_k<x$ applies to the left endpoint of the gap.\n\nDoes there exist a good sequence $u$ such that $u_n^{1/n}\\to 1$ as $n\\to\\infty$, equivalently $\\log u_n=o(n)$?",
+      "title": "Erdős’s question on subexponential growth of good sequences"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题固定了次指数存在问及按左端点取最大间隔的上界，便于逐项对照原问和两份后续证明。",
+      "credit": "Paul Erdős 于 1981 年提出次指数存在问。Peter Li 于 2026 年 4 月给出概率证明。hhmm-umr 独立给出初等证明及 Lean 形式化，Palomar 收录了该成果。",
+      "motivation": "Erdős 追问良好序列的模数能增长得多慢，同时使筛余序列的最大间隔维持在前缀积尺度和筛余密度给出的量级。",
+      "statement": "将不被任何 $u_i$ 整除的正整数按递增顺序记为 $a_1<a_2<\\cdots$。令 $P_0=1$，$P_t=\\prod_{i=1}^{t}u_i$。对每个整数 $x\\ge 1$，由下式确定 $t_x$。\n\\[\nP_{t_x}\\le x<P_{t_x+1}.\n\\]\n令 $D(u)=\\prod_{i=1}^{\\infty}(1-1/u_i)$。在下列假设下，该乘积为正。若对每个 $\\varepsilon>0$ 都存在 $X$，使所有整数 $x\\ge X$ 满足下式，则称 $u$ 为良好序列。\n\\[\n\\max_{a_k<x}(a_{k+1}-a_k)<(1+\\varepsilon)t_xD(u)^{-1}.\n\\]\n条件 $a_k<x$ 约束间距的左端点。\n\n是否存在良好序列 $u$，使得 $n\\to\\infty$ 时 $u_n^{1/n}\\to 1$，等价地，$\\log u_n=o(n)$？",
+      "title": "Erdős 关于次指数增长良好序列的存在问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-230151-89B1-ErdosSubexponentialGrowthOfGoodSequences",
+  "review_scope": {
+    "boundary_cases": "At x = 1 the eventual property imposes no bound. A product endpoint belongs to the new threshold interval. For real x, rounding up preserves the eligible left endpoints and costs at most one in t, covered by the margin between ε/2 and ε.",
+    "correspondence": {
+      "conclusion": "Target.lean lines 18–20 state existence with the original gap bound and the equivalent logarithmic little-o condition.",
+      "correspondence": "Reindexing by one preserves the sieve, prefix product and growth limit. Expanding the finite maximum gives the pointwise Lean form with the same strict inequalities.",
+      "definitions": "Printed p. 177, (3.4) and the text up to (3.5), give the sieve, the prefix-product threshold, the left-endpoint convention, and the reciprocal product scale.",
+      "hypotheses": "The paper's admissibility conditions are strict increase, pairwise coprimality, a convergent reciprocal sum and moduli in the nontrivial positive sieve setting.",
+      "reviewer": "site-review-FkdCRvCz8YPk-2UpTgrdXCneakyWxBZpWdaflE4iY8I",
+      "scope": "The target answers the second growth question. Printed p. 178 asks the stronger polynomial-growth question separately and gives the fast-growing prime construction as background.",
+      "source_statement": "Er81h, printed p. 178, final sentence of the paragraph beginning “The real problem here is”. The sentence asks for a sequence satisfying (3.5) whose nth roots tend to one."
+    },
+    "dependencies": "This is a source and statement review of the frozen bytes, the printed pages, the management projection, the pinned upstream proof source, and the supplied KaTeX output. Lean elaboration, Lake builds and target-repository CI are outside this review.",
+    "domains": "The sequence and integer cutoffs use natural numbers, the sifted set consists of positive integers, and the gap is evaluated in the reals. The universal ε is real and positive.",
+    "nonvacuity": "The limiting product is strictly positive and equals the natural density of the sifted set. Thus the enumeration has successors and the finite maximum is nonempty for x > 1.",
+    "preparer": "site-publication-d5fac65dc52fdacd5ca93818023f6847904fd987",
+    "reviewer": "site-review-FkdCRvCz8YPk-2UpTgrdXCneakyWxBZpWdaflE4iY8I",
+    "source_sha256": "24d278dd069c3a647e3dc72228bb4c8412481a02454145734f44733cd9cf95e8",
+    "target_digest": "e4b6a2866eac89c4a54d5b05de2d00e780f29650b2da3191934b6d1f9d8fafa4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed p. 178, final sentence of the paragraph beginning “The real problem here is.” The gap bound is equation (3.5) on p. 177.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős proposed the subexponential existence claim. Peter Li gave a probabilistic proof using GPT-5.5 Pro in April 2026. In December 2026, hhmm-umr independently gave an elementary proof and a Lean formalization registered by Palomar.",
+    "revision": "d5fac65dc52fdacd5ca93818023f6847904fd987",
+    "sha256": "24d278dd069c3a647e3dc72228bb4c8412481a02454145734f44733cd9cf95e8"
+  },
+  "source_digest": "24d278dd069c3a647e3dc72228bb4c8412481a02454145734f44733cd9cf95e8",
+  "sources": {
+    "README.md": {
+      "sha256": "24d278dd069c3a647e3dc72228bb4c8412481a02454145734f44733cd9cf95e8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet Good : (ℕ → ℕ) → Prop := fun u =>\n  let a : ℕ → ℕ := fun k =>\n    Nat.nth (fun m : ℕ => ∀ i : ℕ, ¬ (u i ∣ m)) k\n  let t : ℕ → ℕ := fun x =>\n    sSup {j : ℕ | Finset.prod (Finset.range j) u ≤ x}\n  let density : ℝ := tprod (fun i : ℕ => 1 - (1 : ℝ) / (u i : ℝ))\n  (∀ i : ℕ, 2 ≤ u i) ∧ StrictMono u ∧\n    (∀ i j : ℕ, i ≠ j → Nat.Coprime (u i) (u j)) ∧\n    Summable (fun i : ℕ => (1 : ℝ) / (u i : ℝ)) ∧\n    (∀ ε : ℝ, 0 < ε →\n      Filter.Eventually (fun x : ℕ =>\n        ∀ k : ℕ, a k < x →\n          (a (k + 1) : ℝ) - (a k : ℝ) <\n            (1 + ε) * (t x : ℝ) * density⁻¹) Filter.atTop)\n∃ u : ℕ → ℕ, Good u ∧\n  Asymptotics.IsLittleO Filter.atTop\n    (fun n : ℕ => Real.log (u n : ℝ)) (fun n : ℕ => (n : ℝ))\n)\n",
+    "state": "preparing",
+    "target_digest": "e4b6a2866eac89c4a54d5b05de2d00e780f29650b2da3191934b6d1f9d8fafa4"
+  },
+  "target_id": "proposition"
+}
