@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "e4b6a2866eac89c4a54d5b05de2d00e780f29650b2da3191934b6d1f9d8fafa4",
-      "source": {
-        "revision": "d5fac65dc52fdacd5ca93818023f6847904fd987",
-        "path": "README.md",
-        "sha256": "24d278dd069c3a647e3dc72228bb4c8412481a02454145734f44733cd9cf95e8",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Printed p. 178, final sentence of the paragraph beginning “The real problem here is.” The gap bound is equation (3.5) on p. 177.",
-        "prior_credit": "Paul Erdős proposed the subexponential existence claim. Peter Li gave a probabilistic proof using GPT-5.5 Pro in April 2026. In December 2026, hhmm-umr independently gave an elementary proof and a Lean formalization registered by Palomar."
-      },
       "reading": {
         "en": {
           "statement": "Let $a_1<a_2<\\cdots$ enumerate the positive integers divisible by none of the $u_i$. Write $P_0=1$ and $P_t=\\prod_{i=1}^{t}u_i$. For every integer $x\\ge 1$, define $t_x$ by\n\\[\nP_{t_x}\\le x<P_{t_x+1}.\n\\]\nPut $D(u)=\\prod_{i=1}^{\\infty}(1-1/u_i)$, which is positive under the assumptions below. Call $u$ good if for every $\\varepsilon>0$ there is an $X$ such that every integer $x\\ge X$ satisfies\n\\[\n\\max_{a_k<x}(a_{k+1}-a_k)<(1+\\varepsilon)t_xD(u)^{-1}.\n\\]\nThe restriction $a_k<x$ applies to the left endpoint of the gap.\n\nDoes there exist a good sequence $u$ such that $u_n^{1/n}\\to 1$ as $n\\to\\infty$, equivalently $\\log u_n=o(n)$?",
@@ -35,7 +23,43 @@
           "title": "Erdős 关于次指数增长良好序列的存在问题",
           "value": "固定次指数存在命题及原间距界，使书面证明和 Lean 构造都能逐项对照 Erdős 的原问。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At x = 1 the eventual property imposes no bound. A product endpoint belongs to the new threshold interval. For real x, rounding up preserves the eligible left endpoints and costs at most one in t, covered by the margin between ε/2 and ε.",
+        "correspondence": {
+          "conclusion": "Target.lean lines 18–20 state existence with the original gap bound and the equivalent logarithmic little-o condition.",
+          "correspondence": "Reindexing by one preserves the sieve, prefix product and growth limit. Expanding the finite maximum gives the pointwise Lean form with the same strict inequalities.",
+          "definitions": "Printed p. 177, (3.4) and the text up to (3.5), give the sieve, the prefix-product threshold, the left-endpoint convention, and the reciprocal product scale.",
+          "hypotheses": "The paper's admissibility conditions are strict increase, pairwise coprimality, a convergent reciprocal sum and moduli in the nontrivial positive sieve setting.",
+          "reviewer": "site-review-FkdCRvCz8YPk-2UpTgrdXCneakyWxBZpWdaflE4iY8I",
+          "scope": "The target answers the second growth question. Printed p. 178 asks the stronger polynomial-growth question separately and gives the fast-growing prime construction as background.",
+          "source_statement": "Er81h, printed p. 178, final sentence of the paragraph beginning “The real problem here is”. The sentence asks for a sequence satisfying (3.5) whose nth roots tend to one."
+        },
+        "dependencies": "This is a source and statement review of the frozen bytes, the printed pages, the management projection, the pinned upstream proof source, and the supplied KaTeX output. Lean elaboration, Lake builds and target-repository CI are outside this review.",
+        "domains": "The sequence and integer cutoffs use natural numbers, the sifted set consists of positive integers, and the gap is evaluated in the reals. The universal ε is real and positive.",
+        "evidence": {
+          "audit_sha256": "ced589073f8dbe89cd64e064e0440e0204189d2aed7202d0e27cd568d9de940c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1fc4b7f63306266fabbe3db4f82d002a19d8fc5d7212d61c3e3bbea1a836a5d6"
+        },
+        "nonvacuity": "The limiting product is strictly positive and equals the natural density of the sifted set. Thus the enumeration has successors and the finite maximum is nonempty for x > 1.",
+        "preparer": "site-publication-d5fac65dc52fdacd5ca93818023f6847904fd987",
+        "reviewer": "site-review-FkdCRvCz8YPk-2UpTgrdXCneakyWxBZpWdaflE4iY8I",
+        "source_sha256": "24d278dd069c3a647e3dc72228bb4c8412481a02454145734f44733cd9cf95e8",
+        "target_digest": "e4b6a2866eac89c4a54d5b05de2d00e780f29650b2da3191934b6d1f9d8fafa4"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 178, final sentence of the paragraph beginning “The real problem here is.” The gap bound is equation (3.5) on p. 177.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős proposed the subexponential existence claim. Peter Li gave a probabilistic proof using GPT-5.5 Pro in April 2026. In December 2026, hhmm-umr independently gave an elementary proof and a Lean formalization registered by Palomar.",
+        "revision": "d5fac65dc52fdacd5ca93818023f6847904fd987",
+        "sha256": "24d278dd069c3a647e3dc72228bb4c8412481a02454145734f44733cd9cf95e8"
+      },
+      "state": "ready",
+      "target_digest": "e4b6a2866eac89c4a54d5b05de2d00e780f29650b2da3191934b6d1f9d8fafa4"
     }
   }
 }

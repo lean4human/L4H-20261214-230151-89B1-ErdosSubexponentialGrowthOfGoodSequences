@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero cannot occur under strict increase and pairwise coprimality of an infinite natural sequence. A modulus of one would leave the sieve empty and the inverse product undefined in the source.",
+      "clause": "moduli",
+      "conclusion": "The conjunction specifies exactly the admissible moduli for this existence question.",
+      "definitions": "StrictMono on natural indices gives the strictly increasing sequence of integer moduli in (3.4).",
+      "dependencies": "The paper's increasing integer sequence is in the setting of positive moduli and a well-defined inverse product in (3.5).",
+      "hypotheses": "The reciprocals form a summable real series. The target carries both coprimality and the lower bound of two.",
+      "nonvacuity": "The pointwise lower bound keeps all factors strictly positive and permits the full infinite sieve to be enumerated.",
+      "quantifiers": "The lower bound applies to every modulus and the coprimality condition applies to every pair of distinct indices.",
+      "scope_and_credit": "Erdős uses pairwise coprime integers for the question on printed page 178. Primality is a property of the exhibited witnesses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every modulus divides zero, which excludes the only nonpositive natural number. One belongs to the sifted set.",
+      "clause": "sifted-enumeration",
+      "conclusion": "Each gap in the target joins successive members of the same infinite set as the paper's aₖ sequence.",
+      "definitions": "Nat.nth gives the increasing enumeration of the displayed predicate on natural numbers. Its index zero corresponds to a₁ in the manuscript.",
+      "dependencies": "Pairwise coprimality gives the finite sieve density as a product, and the reciprocal tail bounds the proportion additionally removed.",
+      "hypotheses": "The modulus assumptions yield an infinite subset of the positive integers after sieving.",
+      "nonvacuity": "The sifted set has positive natural density by the finite Chinese remainder count and the summable tail bound.",
+      "quantifiers": "An integer is retained exactly when each indexed modulus fails to divide it. The enumeration ranges over all retained integers.",
+      "scope_and_credit": "The comparison uses the set described immediately after (3.4), also printed in the saved Erdős Problems index definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At x equal to a prefix product the new index is included. For one through u₁ minus one the index is zero.",
+      "clause": "prefix-threshold",
+      "conclusion": "The supremum is the maximum of a nonempty finite initial segment and therefore gives Pₜ ≤ x < Pₜ₊₁.",
+      "definitions": "The product over Finset.range j includes the first j moduli. Its value at zero is the empty product one.",
+      "dependencies": "The empty product, growth of prefix products and supremum of a finite nonempty subset of the naturals suffice.",
+      "hypotheses": "Every uᵢ is at least two, so the prefix products are strictly increasing and Pⱼ is at least 2ʲ.",
+      "nonvacuity": "The threshold equals at least j once x reaches Pⱼ, so it tends to infinity with the cutoff.",
+      "quantifiers": "For each positive cutoff x there is a unique threshold index, determined by x and the same sequence u.",
+      "scope_and_credit": "The defining inequality appears between (3.4) and (3.3′) on printed page 177 and is reused by Erdős in (3.5).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The estimate 0 ≤ −log(1−r) ≤ 2r for 0 ≤ r ≤ 1/2 applies also when the smallest modulus is two.",
+      "clause": "positive-density-product",
+      "conclusion": "The target uses the same finite positive inverse density factor as (3.5). The finite products also converge to the natural density of the sifted set.",
+      "definitions": "The real tprod is the limit of the finite products. Its inverse equals the product of the reciprocal factors because the limit is positive.",
+      "dependencies": "With a finite truncation the Chinese remainder theorem gives the product density. The excess count up to N is at most N times the omitted reciprocal sum.",
+      "hypotheses": "All factors lie between one half and one. Summability of the reciprocals gives absolute summability of their logarithms.",
+      "nonvacuity": "The limiting product is the exponential of a finite sum of logarithms. The exact density follows by comparing finite and full sieves.",
+      "quantifiers": "The product ranges over every modulus of the chosen sequence. Its positivity follows for every admissible sequence.",
+      "scope_and_credit": "The inverse product is Erdős's normalization. The separate positive-density sentence below the question on p. 178 concerns squarefree values of a cubic polynomial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition excludes aₖ equal to x and includes a gap crossing x. For x > 1 the eligible index set is finite and nonempty. Integer cutoffs also determine the eventual real-cutoff version.",
+      "clause": "eventual-gap-bound",
+      "conclusion": "The right endpoint is the next member of the sieve and may reach or exceed x. Real subtraction and the strict less-than sign give the printed upper bound.",
+      "definitions": "Eventually atTop supplies the cutoff X. The target expands the maximum into a pointwise inequality over the eligible left endpoints.",
+      "dependencies": "The maximum of a nonempty finite set is strictly below a bound exactly when each entry is. Rounding x up preserves the eligible indices and raises the threshold by at most one, absorbed by the ε margin.",
+      "hypotheses": "The enumeration is infinite, the density is positive and the threshold grows without bound.",
+      "nonvacuity": "One survives the sieve and has a successor, so cutoffs greater than one test at least one gap. The threshold tends to infinity and absorbs any finite initial set of gaps.",
+      "quantifiers": "For every positive real ε there is a cutoff X such that for every natural x ≥ X and every index k with aₖ < x the strict gap bound holds.",
+      "scope_and_credit": "The cutoff appears in (3.3′), the strict upper bound in (3.5), and their combined quantifiers and endpoint are explicit in the saved Problem 1101 index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index zero is omitted by the eventual limit. Shifting from one-based index n+1 to zero-based n preserves the limit since (n+1)/n tends to one.",
+      "clause": "subexponential-existence",
+      "conclusion": "The closed proposition asserts the existence of a good sequence with subexponential growth, answering the final sentence of the original paragraph.",
+      "definitions": "For positive moduli, taking logarithms identifies convergence of the nth root to one with log uₙ divided by n tending to zero.",
+      "dependencies": "Continuity of log and exp at one and zero gives the root equivalence. The fixed upstream witness satisfies the explicit lower bound of two because each entry is prime.",
+      "hypotheses": "Good u carries the same modulus, sieve and gap conditions as the preceding clauses. Little-o uses the natural index at infinity.",
+      "nonvacuity": "The pinned upstream proof constructs a prime witness. The separate polynomial-growth question places a stronger growth requirement and remains outside this proposition.",
+      "quantifiers": "One sequence must satisfy the goodness conditions and the growth limit for all sufficiently large indices in the little-o sense.",
+      "scope_and_credit": "Erdős raised this existence question in Er81h. Li gave a probabilistic written proof. hhmm-umr gave an independent elementary proof and Lean formalization.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1fc4b7f63306266fabbe3db4f82d002a19d8fc5d7212d61c3e3bbea1a836a5d6",
+  "repository": "lean4human/L4H-20261214-230151-89B1-ErdosSubexponentialGrowthOfGoodSequences",
+  "reviewer_operation": "site-review-FkdCRvCz8YPk-2UpTgrdXCneakyWxBZpWdaflE4iY8I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "On printed p. 177, (3.4) gives the coprimality and reciprocal sum, the following text defines the sifted sequence and tₓ, (3.3′) gives the maximum over aₖ < x, and (3.5) gives the strict upper bound at that scale. The saved Problem 1101 index states the eventual maximum form explicitly. The finite set of early gaps mentioned by the original k₀ convention is absorbed as tₓ tends to infinity. The construction continued through (3.7) permits sufficiently fast-growing primes. The final sentence of the next paragraph on printed p. 178 asks for nth roots tending to one. The closed frozen proposition is equivalent to that existence statement, so either polarity settles precisely that question.",
+  "source_digest": "24d278dd069c3a647e3dc72228bb4c8412481a02454145734f44733cd9cf95e8",
+  "target_id": "proposition"
+}
