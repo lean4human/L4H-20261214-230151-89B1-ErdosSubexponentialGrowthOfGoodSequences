@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-230151-89B1-ErdosSubexponentialGrowthOfGoodSequences",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "e4b6a2866eac89c4a54d5b05de2d00e780f29650b2da3191934b6d1f9d8fafa4",
+      "source": {
+        "revision": "257dc7969ef9fe028e0bb055db74145af6a4c410",
+        "path": "README.md",
+        "sha256": "b80043fb061a8772a2146e64554baefb07c26bb3b835e7ba79b856622f11e34b",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 178, final sentence of the paragraph beginning “The real problem here is.” The gap bound is equation (3.5) on p. 177.",
+        "prior_credit": "Paul Erdős proposed the subexponential existence claim. Peter Li gave a probabilistic proof using GPT-5.5 Pro in April 2026. In December 2026, hhmm-umr independently gave an elementary proof and a Lean formalization registered by Palomar."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $a_1<a_2<\\cdots$ enumerate the positive integers divisible by none of the $u_i$. Write $P_0=1$ and $P_t=\\prod_{i=1}^{t}u_i$. For every integer $x\\ge 1$, define $t_x$ by\n\\[\nP_{t_x}\\le x<P_{t_x+1}.\n\\]\nPut $D(u)=\\prod_{i=1}^{\\infty}(1-1/u_i)$, which is positive under the assumptions below. Call $u$ good if for every $\\varepsilon>0$ there is an $X$ such that every integer $x\\ge X$ satisfies\n\\[\n\\max_{a_k<x}(a_{k+1}-a_k)<(1+\\varepsilon)t_xD(u)^{-1}.\n\\]\nThe restriction $a_k<x$ applies to the left endpoint of the gap.\n\nDoes there exist a good sequence $u$ such that $u_n^{1/n}\\to 1$ as $n\\to\\infty$, equivalently $\\log u_n=o(n)$?",
+          "title": "Erdős’s question on subexponential growth of good sequences",
+          "value": "Pin down the subexponential existence claim with the same gap bound, so the written proof and the Lean construction can be compared directly against Erdős’s question."
+        },
+        "zh": {
+          "statement": "将不被任何 $u_i$ 整除的正整数按递增顺序记为 $a_1<a_2<\\cdots$。令 $P_0=1$，$P_t=\\prod_{i=1}^{t}u_i$。对每个整数 $x\\ge 1$，由下式确定 $t_x$。\n\\[\nP_{t_x}\\le x<P_{t_x+1}.\n\\]\n令 $D(u)=\\prod_{i=1}^{\\infty}(1-1/u_i)$。在下列假设下，该乘积为正。若对每个 $\\varepsilon>0$ 都存在 $X$，使所有整数 $x\\ge X$ 满足下式，则称 $u$ 为良好序列。\n\\[\n\\max_{a_k<x}(a_{k+1}-a_k)<(1+\\varepsilon)t_xD(u)^{-1}.\n\\]\n条件 $a_k<x$ 约束间距的左端点。\n\n是否存在良好序列 $u$，使得 $n\\to\\infty$ 时 $u_n^{1/n}\\to 1$，等价地，$\\log u_n=o(n)$？",
+          "title": "Erdős 关于次指数增长良好序列的存在问题",
+          "value": "固定次指数存在命题及原间距界，使书面证明和 Lean 构造都能逐项对照 Erdős 的原问。"
+        }
+      }
+    }
+  }
 }
